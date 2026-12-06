@@ -1,0 +1,21 @@
+# Maven / Java
+target/
+*.jar
+*.war
+*.ear
+*.class
+
+# Node / UI
+ui/node_modules/
+ui/dist/
+core/src/main/resources/static/
+
+# Local Tracemap data & IDE
+.tracemap/
+*.db
+*.db-wal
+*.db-shm
+.idea/
+*.iml
+.vscode/
+.DS_Store

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+JAR="$ROOT_DIR/core/target/tracemap-core-0.1.0-SNAPSHOT.jar"
+
+if [[ ! -f "$JAR" ]]; then
+  echo "Fat jar not found at $JAR. Building first..."
+  "$ROOT_DIR/scripts/build.sh"
+fi
+
+cd "$ROOT_DIR"
+exec java -jar "$JAR" "$@"

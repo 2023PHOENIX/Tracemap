@@ -1,0 +1,39 @@
+version: 1
+
+http_clients:
+  - id: acme-internal-client
+    match:
+      type: com.acme.http.AcmeClient
+      methods: [get, post, put, delete]
+    http_method_from: method_name
+    url_arg: 0
+    service_hint_arg: null
+
+messaging:
+  - id: acme-event-bus
+    match:
+      type: com.acme.events.EventBus
+      method: publish
+    role: publish
+    topic_arg: 0
+
+sql:
+  - id: acme-dao
+    match:
+      type: com.acme.db.Dao
+      methods: [query, update]
+    sql_arg: 0
+    intent_from_method:
+      query: read
+      update: write
+
+entrypoints:
+  - id: acme-api
+    annotation: com.acme.AcmeApi
+    kind: http
+    path_attr: value
+    method_attr: method
+
+ignore:
+  - type_glob: "com.acme.util.*"
+  - endpoint_glob: "/actuator/**"

@@ -1,0 +1,37 @@
+version: 1
+
+http_clients:
+  - id: spring-rest-template-get
+    match:
+      type: org.springframework.web.client.RestTemplate
+      methods: [getForObject, getForEntity]
+    http_method: GET
+    url_arg: 0
+
+  - id: spring-rest-template-post
+    match:
+      type: org.springframework.web.client.RestTemplate
+      methods: [postForObject, postForEntity, postForLocation]
+    http_method: POST
+    url_arg: 0
+
+  - id: spring-rest-template-put
+    match:
+      type: org.springframework.web.client.RestTemplate
+      methods: [put]
+    http_method: PUT
+    url_arg: 0
+
+  - id: spring-rest-template-delete
+    match:
+      type: org.springframework.web.client.RestTemplate
+      methods: [delete]
+    http_method: DELETE
+    url_arg: 0
+
+  - id: spring-rest-template-exchange
+    match:
+      type: org.springframework.web.client.RestTemplate
+      methods: [exchange]
+    http_method_arg: 1
+    url_arg: 0

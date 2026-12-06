@@ -1,0 +1,30 @@
+version: 1
+
+sql:
+  - id: spring-jdbc-template-read
+    match:
+      type: org.springframework.jdbc.core.JdbcTemplate
+      methods: [query, queryForObject, queryForList, queryForMap, queryForRowSet]
+    sql_arg: 0
+    intent: read
+
+  - id: spring-jdbc-template-write
+    match:
+      type: org.springframework.jdbc.core.JdbcTemplate
+      methods: [update, execute, batchUpdate]
+    sql_arg: 0
+    intent: write
+
+  - id: spring-named-jdbc-template-read
+    match:
+      type: org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate
+      methods: [query, queryForObject, queryForList, queryForMap]
+    sql_arg: 0
+    intent: read
+
+  - id: spring-named-jdbc-template-write
+    match:
+      type: org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate
+      methods: [update, batchUpdate]
+    sql_arg: 0
+    intent: write

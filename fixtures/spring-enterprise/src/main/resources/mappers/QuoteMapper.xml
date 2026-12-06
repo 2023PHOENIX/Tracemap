@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<mapper namespace="com.acme.quote.QuoteMapper">
+    <select id="findQuoteHistory">
+        SELECT q.id, p.rule_name
+        FROM quote_history q
+        JOIN pricing_rules p ON p.id = q.rule_id
+        <where>
+            <if test="id != null">
+                AND q.id = #{id}
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: enterprise-quote-service
+partner:
+  base-url: https://partner.internal.acme.com

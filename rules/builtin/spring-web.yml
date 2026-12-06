@@ -1,0 +1,21 @@
+version: 1
+
+entrypoints:
+  - id: spring-rest-controller
+    annotation: org.springframework.web.bind.annotation.RestController
+    kind: http
+  - id: spring-controller
+    annotation: org.springframework.stereotype.Controller
+    kind: http
+  - id: spring-scheduled
+    annotation: org.springframework.scheduling.annotation.Scheduled
+    kind: job
+  - id: spring-kafka-listener
+    annotation: org.springframework.kafka.annotation.KafkaListener
+    kind: listener
+  - id: spring-rabbit-listener
+    annotation: org.springframework.amqp.rabbit.annotation.RabbitListener
+    kind: listener
+
+ignore:
+  - endpoint_glob: "/actuator/**"
